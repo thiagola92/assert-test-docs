@@ -56,7 +56,7 @@ Save this scene and execute it to start the tests! Your output should be somethi
 
 === "Timeouted"
 	```
-	(FAIL) Test description here --- Scene halted after exceeding time limit
+	(FAIL) Test description here --- Scene halted
 	
 	(0 OK, 1 FAIL)
 	```

@@ -21,6 +21,7 @@ nav = [
     { "Fake Fail" = "cautions/fake_fail.md" },
     { "Feature Limitation" = "cautions/feature_limitation.md" },
     { "No Details" = "cautions/no_details.md" },
+    { "Orphan Processes" = "cautions/orphan_processes.md" },
   ]},
 ]
 
