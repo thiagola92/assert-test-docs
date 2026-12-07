@@ -1028,14 +1028,9 @@
 <ul>
 <li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-signal-tree-exiting"><code>tree_exiting</code></a> signal  </li>
 <li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-close-request">NOTIFICATION_WM_CLOSE_REQUEST</a> notification  </li>
-<li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-crash">NOTIFICATION_CRASH</a> notification</li>
+<li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-crash">NOTIFICATION_CRASH</a> notification  </li>
+<li><a href="https://docs.godotengine.org/en/stable/classes/class_editordebuggersession.html"><code>EditorDebuggerSession</code></a> emits <a href="https://docs.godotengine.org/en/stable/classes/class_editordebuggersession.html#class-editordebuggersession-signal-stopped"><code>stopped</code></a></li>
 </ul>
-<p>Sadly this is not enough...  </p>
-<p>The <strong>real</strong> problem is that when you press the stop button in Godot Editor, it terminate your application process (<code>SIGKILL</code>). Which means that if you press the stop button during the test execution, there is the risk of leaving orphan process.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>I have a GDExtension that let me overwrite the default signal action for a process but <code>SIGKILL</code> is one of the few signals that we can't overwrite.</p>
-</div>
 
 
 

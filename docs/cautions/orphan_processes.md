@@ -5,6 +5,8 @@ icon: lucide/baby
 # Orphan processes
 If a process that has a child processes dies, it children become [orphan processes](https://en.wikipedia.org/wiki/Orphan_process).  
 
+
+
 ## Framework review
 To better understand when this can happen, let's review how the framework works. First you have your Godot Editor running in front of you:  
 
@@ -161,11 +163,5 @@ For this reason we attempt to terminate the children whenever we detects somethi
 
 - `AssertScene` receives [`tree_exiting`](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-signal-tree-exiting) signal  
 - `AssertScene` receives [NOTIFICATION_WM_CLOSE_REQUEST](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-close-request) notification  
-- `AssertScene` receives [NOTIFICATION_CRASH](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-crash) notification
-
-Sadly this is not enough...  
-
-The **real** problem is that when you press the stop button in Godot Editor, it terminate your application process (`SIGKILL`). Which means that if you press the stop button during the test execution, there is the risk of leaving orphan process.
-
-!!!note
-	I have a GDExtension that let me overwrite the default signal action for a process but `SIGKILL` is one of the few signals that we can't overwrite.
+- `AssertScene` receives [NOTIFICATION_CRASH](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-crash) notification  
+- [`EditorDebuggerSession`](https://docs.godotengine.org/en/stable/classes/class_editordebuggersession.html) emits [`stopped`](https://docs.godotengine.org/en/stable/classes/class_editordebuggersession.html#class-editordebuggersession-signal-stopped)
