@@ -1030,8 +1030,12 @@
 <li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-close-request">NOTIFICATION_WM_CLOSE_REQUEST</a> notification  </li>
 <li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-crash">NOTIFICATION_CRASH</a> notification</li>
 </ul>
-<p>The real problem is that we don't have a way to detect if someone is terminating the application process, which means that we can't avoid orphan processes.  </p>
-<p>The worst part is that when you press the stop button in Godot Editor, all it does is terminate the application process. Which means that if you press the stop button during the test execution, there is the risk of leaving orphan process.</p>
+<p>Sadly this is not enough...  </p>
+<p>The <strong>real</strong> problem is that when you press the stop button in Godot Editor, it terminate your application process (<code>SIGKILL</code>). Which means that if you press the stop button during the test execution, there is the risk of leaving orphan process.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>I have a GDExtension that let me overwrite the default signal action for a process but <code>SIGKILL</code> is one of the few signals that we can't overwrite.</p>
+</div>
 
 
 
