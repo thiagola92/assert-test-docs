@@ -12,11 +12,11 @@
         <meta name="author" content="thiagola92">
       
       
-        <link rel="canonical" href="https://thiagola92.github.io/assert-test-docs/cautions/orphan_processes/">
+        <link rel="canonical" href="https://thiagola92.github.io/assert-test-docs/curiosities/orphan_processes/">
       
       
       
-        <link rel="prev" href="../no_details/">
+        <link rel="prev" href="../../cautions/no_details/">
       
       
       
@@ -355,14 +355,10 @@
       
   
   
-    
   
   
-  
     
     
-      
-        
       
         
       
@@ -385,11 +381,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
@@ -410,7 +406,7 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_5">
               <span class="md-nav__icon md-icon"></span>
               
@@ -427,7 +423,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../quitting/" class="md-nav__link">
+      <a href="../../cautions/quitting/" class="md-nav__link">
         
   
   
@@ -456,7 +452,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../memory_leak/" class="md-nav__link">
+      <a href="../../cautions/memory_leak/" class="md-nav__link">
         
   
   
@@ -485,7 +481,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../performance/" class="md-nav__link">
+      <a href="../../cautions/performance/" class="md-nav__link">
         
   
   
@@ -514,7 +510,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../fake_fail/" class="md-nav__link">
+      <a href="../../cautions/fake_fail/" class="md-nav__link">
         
   
   
@@ -543,7 +539,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../feature_limitation/" class="md-nav__link">
+      <a href="../../cautions/feature_limitation/" class="md-nav__link">
         
   
   
@@ -572,7 +568,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../no_details/" class="md-nav__link">
+      <a href="../../cautions/no_details/" class="md-nav__link">
         
   
   
@@ -593,6 +589,71 @@
   
 
                 
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Curiosities
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Curiosities
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
                   
@@ -888,28 +949,16 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
     
       <li class="md-path__item">
-        <a href="../quitting/" class="md-path__link">
+        <a href="././" class="md-path__link">
           
   
   <span class="md-ellipsis">
-    Cautions
+    Curiosities
   </span>
 
         </a>
@@ -1036,7 +1085,7 @@
 <blockquote>
 <p>Terminating application editor process is <strong>NOT</strong> fine.  </p>
 </blockquote>
-<p>When you terminate the application, all test process become orphans.  </p>
+<p>When you terminate the application, all test processes become orphans.  </p>
 <pre class="mermaid"><code>graph TD
     godot[Godot Editor Process]
     test["Test Process"]</code></pre>
@@ -1052,7 +1101,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="n">get_tree</span><span class="p">()</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Normally, <code>AssertScene</code> would terminate processes that run for too long (<code>AssertScene.timeout</code>) but this can't happen if application process is dead.  </p>
-<p>For this reason we attempt to terminate the children whenever we detects something suspicious:  </p>
+<p>For this reason we attempt to terminate all children whenever we detects something suspicious:  </p>
 <ul>
 <li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-signal-tree-exiting"><code>tree_exiting</code></a> signal  </li>
 <li><code>AssertScene</code> receives <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-close-request">NOTIFICATION_WM_CLOSE_REQUEST</a> notification  </li>
@@ -1099,7 +1148,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../no_details/" class="md-footer__link md-footer__link--prev" aria-label="Previous: No Details">
+          <a href="../../cautions/no_details/" class="md-footer__link md-footer__link--prev" aria-label="Previous: No Details">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>

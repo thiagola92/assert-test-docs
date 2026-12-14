@@ -5,8 +5,6 @@ icon: lucide/baby
 # Orphan processes
 If a process that has a child processes dies, it children become [orphan processes](https://en.wikipedia.org/wiki/Orphan_process).  
 
-
-
 ## Framework review
 To better understand when this can happen, let's review how the framework works. First you have your Godot Editor running in front of you:  
 
@@ -139,7 +137,7 @@ graph LR
 ### Application process
 > Terminating application editor process is **NOT** fine.  
 
-When you terminate the application, all test process become orphans.  
+When you terminate the application, all test processes become orphans.  
 
 ```mermaid
 graph TD
@@ -159,7 +157,7 @@ func _ready() -> void:
 
 Normally, `AssertScene` would terminate processes that run for too long (`AssertScene.timeout`) but this can't happen if application process is dead.  
 
-For this reason we attempt to terminate the children whenever we detects something suspicious:  
+For this reason we attempt to terminate all children whenever we detects something suspicious:  
 
 - `AssertScene` receives [`tree_exiting`](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-signal-tree-exiting) signal  
 - `AssertScene` receives [NOTIFICATION_WM_CLOSE_REQUEST](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-close-request) notification  
