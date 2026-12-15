@@ -78,7 +78,7 @@ graph LR
 ```
 
 ## Process termination
-Now that we saw that we have a lot of processes, the best way to know where an orphan child can appear is to simulate terminating one of the processes.  
+Now that we saw that we have a lot of processes, the best way to know where an orphan child can appear is to simulate terminating one of the processes. Let's assume this state:  
 
 ```mermaid
 graph LR
@@ -135,7 +135,7 @@ graph LR
 	Do you ever terminate Godot forcefully while your game is running? You will notice that your game keep running.  
 
 ### Application process
-> Terminating application editor process is **NOT** fine.  
+> Terminating application editor process is **dangerous**.  
 
 When you terminate the application, all test processes become orphans.  
 

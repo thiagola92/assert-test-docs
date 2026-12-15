@@ -1033,7 +1033,7 @@
     third_thread --&gt; test1
     fourth_thread --&gt; test2</code></pre>
 <h2 id="process-termination">Process termination<a class="headerlink" href="#process-termination" title="Permanent link">&para;</a></h2>
-<p>Now that we saw that we have a lot of processes, the best way to know where an orphan child can appear is to simulate terminating one of the processes.  </p>
+<p>Now that we saw that we have a lot of processes, the best way to know where an orphan child can appear is to simulate terminating one of the processes. Let's assume this state:  </p>
 <pre class="mermaid"><code>graph LR
     godot[Godot Editor Process]
     test["Test Process"]
@@ -1083,7 +1083,7 @@
 </div>
 <h3 id="application-process">Application process<a class="headerlink" href="#application-process" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Terminating application editor process is <strong>NOT</strong> fine.  </p>
+<p>Terminating application editor process is <strong>dangerous</strong>.  </p>
 </blockquote>
 <p>When you terminate the application, all test processes become orphans.  </p>
 <pre class="mermaid"><code>graph TD
