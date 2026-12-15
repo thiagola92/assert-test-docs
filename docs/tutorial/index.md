@@ -9,6 +9,19 @@ icon: lucide/graduation-cap
 - Add as many `assert()` you wanto to validate if everything is working right
 - End the scene with `get_tree().quit()`
 
+```gdscript
+extends Node
+
+
+func _ready() -> void:
+    test_a()
+    get_tree().quit()
+
+
+func test_a() -> void:
+    assert(false)
+```
+
 !!! note
 	Notice how we didn't use any feature from the addon to create the test.  
 	

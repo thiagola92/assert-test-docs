@@ -5,6 +5,8 @@ icon: lucide/baby
 # Orphan processes
 If a process that has a child processes dies, it children become [orphan processes](https://en.wikipedia.org/wiki/Orphan_process).  
 
+The only way for this to happen is if somebody forcefully `SIGKILL` the **Godot Editor** process and the **test suit** processes during the test execution (terminating only one is fine).  
+
 ## Framework review
 To better understand when this can happen, let's review how the framework works. First you have your Godot Editor running in front of you:  
 

@@ -16,15 +16,14 @@ nav = [
   { "Filters" = "filters.md" },
   { "Donation" = "donation.md" },
   { "Cautions" = [
+  	"cautions/index.md",
     { "Quitting" = "cautions/quitting.md" },
     { "Memory Leak" = "cautions/memory_leak.md" },
     { "Performance" = "cautions/performance.md" },
     { "Fake Fail" = "cautions/fake_fail.md" },
-    { "Feature Limitation" = "cautions/feature_limitation.md" },
     { "No Details" = "cautions/no_details.md" },
-  ]},
-  { "Curiosities" = [
-    { "Orphan Processes" = "curiosities/orphan_processes.md" },
+    { "Feature Limitation" = "cautions/feature_limitation.md" },
+    { "Orphan Processes" = "cautions/orphan_processes.md" },
   ]},
 ]
 
@@ -55,7 +54,7 @@ features = [
   # "navigation.instant.progress",
   "navigation.path",
   # "navigation.prune",
-  "navigation.sections",
+  # "navigation.sections",
   # "navigation.tabs",
   # "navigation.tabs.sticky",
   "navigation.top",
